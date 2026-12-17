@@ -1,0 +1,387 @@
+[
+  {
+    "id": 1122975097,
+    "name": "Park Fly",
+    "url": "https://yandex.ru/maps/org/park_fly/1122975097/",
+    "group_name": "Внуково",
+    "is_own": true
+  },
+  {
+    "id": 1184936097,
+    "name": "Parking ParkPlats",
+    "url": "https://yandex.ru/maps/org/parking_parkplats/1184936097/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 1738921341,
+    "name": "Parking №1",
+    "url": "https://yandex.ru/maps/org/parking_1/1738921341/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 1514067834,
+    "name": "V-Park",
+    "url": "https://yandex.ru/maps/org/v_park/1514067834/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 18621563688,
+    "name": "Авиа Паркинг Внуково",
+    "url": "https://yandex.ru/maps/org/avia_parking_vnukovo/18621563688/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 37903745898,
+    "name": "Авиафорсаж",
+    "url": "https://yandex.ru/maps/org/aviaforsazh/37903745898/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 161150835543,
+    "name": "Автокурорт",
+    "url": "https://yandex.ru/maps/org/avtokurort/161150835543/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 1288113194,
+    "name": "Аэропорт Паркинг Россия Внуково",
+    "url": "https://yandex.ru/maps/org/aeroport_parking_russiya_vnukovo/1288113194/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 211637236615,
+    "name": "Внуково 1",
+    "url": "https://yandex.ru/maps/org/vnukovo_1/211637236615/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 35335118058,
+    "name": "Внуково HomeHotel",
+    "url": "https://yandex.ru/maps/org/vnukovo_homehotel/35335118058/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 111203450500,
+    "name": "Гранд Паркинг Внуково",
+    "url": "https://yandex.ru/maps/org/grand_parking_vnukovo/111203450500/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 145946823865,
+    "name": "Парковка Внуково (открытая)",
+    "url": "https://yandex.ru/maps/org/parkovka_aeroporta_vnukovo_otkryty_parking_/145946823865/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 204091637654,
+    "name": "Парковка Гормост",
+    "url": "https://yandex.ru/maps/org/parkovka_gormost/204091637654/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 1295799603,
+    "name": "Фирма Maxiparking",
+    "url": "https://yandex.ru/maps/org/firma_maxiparking/1295799603/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 1706458462,
+    "name": "Эстакада24",
+    "url": "https://yandex.ru/maps/org/estakada24/1706458462/",
+    "group_name": "Внуково",
+    "is_own": false
+  },
+  {
+    "id": 37972061821,
+    "name": "Park&Fly",
+    "url": "https://yandex.ru/maps/org/park_fly/37972061821/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 189792669339,
+    "name": "Fix park",
+    "url": "https://yandex.ru/maps/org/fix_park/189792669339/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 119691899747,
+    "name": "Паркинг-ДМЕ",
+    "url": "https://yandex.ru/maps/org/parking_dme/119691899747/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 225978374391,
+    "name": "АвтоПаркинг24",
+    "url": "https://yandex.ru/maps/org/avtoparking24/225978374391/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 230440009025,
+    "name": "Автопаркинг-ДМД",
+    "url": "https://yandex.ru/maps/org/avtoparking_dmd/230440009025/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 1481137131,
+    "name": "Avia-parking",
+    "url": "https://yandex.ru/maps/org/avia_parking/1481137131/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 200283309458,
+    "name": "Парк Лайн",
+    "url": "https://yandex.ru/maps/org/park_layn/200283309458/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 190946044113,
+    "name": "ДомоДрайвТайм",
+    "url": "https://yandex.ru/maps/org/domodrayvtaym/190946044113/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 233067328068,
+    "name": "Парковка Р3",
+    "url": "https://yandex.ru/maps/org/parkovka_r3/233067328068/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 59983325210,
+    "name": "Парковка Р1",
+    "url": "https://yandex.ru/maps/org/parkovka_r1/59983325210/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 78206596929,
+    "name": "Парковка Р5",
+    "url": "https://yandex.ru/maps/org/parkovka_r5/78206596929/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 19274966210,
+    "name": "Парковка Р2",
+    "url": "https://yandex.ru/maps/org/parkovka_r2/19274966210/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 26343704572,
+    "name": "Парковка P2 Comfort",
+    "url": "https://yandex.ru/maps/org/parkovka_p2_comfort/26343704572/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 167754462862,
+    "name": "P2 VIP",
+    "url": "https://yandex.ru/maps/org/p2_vip/167754462862/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 36457995607,
+    "name": "Парковка Р6",
+    "url": "https://yandex.ru/maps/org/parkovka_r6/36457995607/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 176479481742,
+    "name": "Парковка Р9",
+    "url": "https://yandex.ru/maps/org/parkovka_r9/176479481742/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 168745066704,
+    "name": "Valet Parking",
+    "url": "https://yandex.ru/maps/org/valet_parking/168745066704/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 1210766732,
+    "name": "Парковка Р8",
+    "url": "https://yandex.ru/maps/org/parkovka_r8/1210766732/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 1340441711,
+    "name": "У дома",
+    "url": "https://yandex.ru/maps/org/parking_lot/1340441711/",
+    "group_name": "Домодедово",
+    "is_own": false
+  },
+  {
+    "id": 36794089990,
+    "name": "Park & Fly",
+    "url": "https://yandex.ru/maps/org/park_fly/36794089990/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 146181922582,
+    "name": "Фикс Паркинг",
+    "url": "https://yandex.ru/maps/org/fiks_parking/146181922582/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 121910080230,
+    "name": "Скай Паркинг",
+    "url": "https://yandex.ru/maps/org/skay_parking/121910080230/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 227148406592,
+    "name": "5s. Camp",
+    "url": "https://yandex.ru/maps/org/5s_camp/227148406592/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 1456952416,
+    "name": "Авиа-паркинг",
+    "url": "https://yandex.ru/maps/org/avia_parking/1456952416/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 4130619010,
+    "name": "Парковка № 1",
+    "url": "https://yandex.ru/maps/org/parkovka_1/4130619010/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 1023825797,
+    "name": "Parking S",
+    "url": "https://yandex.ru/maps/org/parking_s/1023825797/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 64527453581,
+    "name": "Улётная парковка",
+    "url": "https://yandex.ru/maps/org/ulyotnaya_parkovka/64527453581/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 92549177955,
+    "name": "Парковка P12",
+    "url": "https://yandex.ru/maps/org/parkovka_p12/92549177955/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 111301857810,
+    "name": "Парковка P18",
+    "url": "https://yandex.ru/maps/org/parkovka_p18/111301857810/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 235277039169,
+    "name": "Парковка P17",
+    "url": "https://yandex.ru/maps/org/parkovka_p17/235277039169/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 226847332065,
+    "name": "Парковка P13",
+    "url": "https://yandex.ru/maps/org/parkovka_p13/226847332065/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 204333094340,
+    "name": "Улетаю Шереметьево",
+    "url": "https://yandex.ru/maps/org/uletayu_sheremetyevo/204333094340/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 229185875010,
+    "name": "ParkJet",
+    "url": "https://yandex.ru/maps/org/parkjet/229185875010/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 228242331921,
+    "name": "Аэро Паркинг",
+    "url": "https://yandex.ru/maps/org/aero_parking/228242331921/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 1427482662,
+    "name": "Skypoint",
+    "url": "https://yandex.ru/maps/org/1427482662/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 164781262078,
+    "name": "Улетный Паркинг",
+    "url": "https://yandex.ru/maps/org/164781262078/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 149635758389,
+    "name": "Паркинг Стт",
+    "url": "https://yandex.ru/maps/org/149635758389/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 140935294840,
+    "name": "Юпаркинг",
+    "url": "https://yandex.ru/maps/org/140935294840/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 123261136062,
+    "name": "ПиСтоп24Паркинг",
+    "url": "https://yandex.ru/maps/org/123261136062/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  },
+  {
+    "id": 60792347680,
+    "name": "Парковка P3",
+    "url": "https://yandex.ru/maps/org/60792347680/",
+    "group_name": "Шереметьево",
+    "is_own": false
+  }
+]

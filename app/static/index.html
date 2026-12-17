@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализатор отзывов конкурентов</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">◎</div>
+    <div class="brand-text">
+      <h1>Отзывы конкурентов</h1>
+      <span class="sub" id="subtitle">Яндекс.Карты · загрузка…</span>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="groupSelect" class="select" title="Группа">
+      <option value="">Все группы</option>
+    </select>
+    <select id="orgSelect" class="select"></select>
+    <select id="periodSelect" class="select">
+      <option value="7" selected>За неделю</option>
+      <option value="30">За месяц</option>
+      <option value="90">За 3 месяца</option>
+      <option value="180">За полгода</option>
+    </select>
+    <button id="refreshBtn" class="btn primary">
+      <span class="btn-icon">↻</span> Обновить данные
+    </button>
+    <button id="orgsBtn" class="btn ghost" title="Конкуренты и группы">☰</button>
+    <button id="settingsBtn" class="btn ghost" title="Настройки">⚙</button>
+    <span class="progress-badge idle" id="progressText" title=""></span>
+  </div>
+
+  <div class="topbar-progress" id="progressWrap" hidden>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<div class="notice" id="notice" hidden></div>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Динамика отзывов</h2><span class="legend" id="trendLegend"></span></div>
+      <div class="chart" id="trendChart"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Распределение оценок</h2></div>
+      <div class="chart" id="ratingChart"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card accent-pos">
+      <div class="card-head"><h2>Чаще всего хвалят</h2></div>
+      <div class="aspects" id="praiseList"></div>
+    </div>
+    <div class="card accent-neg">
+      <div class="card-head"><h2>Чаще всего ругают</h2></div>
+      <div class="aspects" id="complainList"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Сравнение конкурентов</h2>
+      <div class="head-tools">
+        <label class="sort-label" for="sortSelect">Сортировка</label>
+        <select id="sortSelect" class="select small">
+          <option value="reviews_desc" selected>По отзывам — больше сверху</option>
+          <option value="rating_desc">По оценке — выше сверху</option>
+          <option value="reviews_asc">По отзывам — меньше сверху</option>
+          <option value="rating_asc">По оценке — ниже сверху</option>
+          <option value="name">По названию (А–Я)</option>
+        </select>
+        <a class="btn ghost small" id="exportBtn" href="#">Экспорт CSV</a>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="orgTable"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head wrap">
+      <h2>Отзывы</h2>
+      <div class="filters">
+        <button class="chip active" data-sent="">Все</button>
+        <button class="chip" data-sent="pos">Позитив</button>
+        <button class="chip" data-sent="neu">Нейтрально</button>
+        <button class="chip" data-sent="neg">Негатив</button>
+        <input id="searchInput" name="review-search" class="search"
+               placeholder="Поиск по тексту…" autocomplete="off"
+               autocorrect="off" spellcheck="false">
+      </div>
+    </div>
+    <div class="reviews" id="reviewList"></div>
+    <button id="moreBtn" class="btn ghost" hidden>Показать ещё</button>
+  </section>
+</main>
+
+<!-- ─────────────── модалка настроек ─────────────── -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h3>Настройки</h3><button class="btn ghost" data-close>✕</button></div>
+    <div class="modal-body">
+      <div class="field row">
+        <label class="switch">
+          <input type="checkbox" id="setLlmEnabled" autocomplete="off">
+          <span>Использовать LLM для анализа аспектов</span>
+        </label>
+      </div>
+      <div class="field">
+        <label>Base URL (OpenAI-совместимый)</label>
+        <input id="setBaseUrl" class="input" placeholder="https://api.cloudflare.com/client/v4/accounts/<ID>/ai/v1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Модель</label>
+        <input id="setModel" class="input" placeholder="@cf/meta/llama-3.3-70b-instruct-fp8-fast" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>API-ключ <span class="muted" id="keyStatus"></span></label>
+        <input id="setApiKey" class="input" type="password" placeholder="оставьте пустым, чтобы не менять" autocomplete="new-password">
+      </div>
+      <p class="hint">Без LLM работает словарный анализ — бесплатно и без ключа.
+        Бесплатные ключи без карты: Cloudflare Workers AI, Z.AI GLM, DashScope.
+        Подробности — в README.</p>
+
+      <div class="modal-actions">
+        <button class="btn ghost" id="reanalyzeBtn" title="Заново разобрать все собранные отзывы текущим движком">Пересчитать анализ</button>
+        <button class="btn ghost" id="testLlmBtn">Проверить ключ</button>
+        <button class="btn primary" id="saveSettingsBtn">Сохранить</button>
+      </div>
+      <div class="hint" id="llmTestResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── модалка конкурентов и групп ─────────────── -->
+<div class="modal" id="orgsModal" hidden>
+  <div class="modal-box wide-box">
+    <div class="modal-head"><h3>Конкуренты и группы</h3><button class="btn ghost" data-close>✕</button></div>
+    <div class="modal-body">
+
+      <div class="field">
+        <label>Группы</label>
+        <div class="inline">
+          <input id="newGroupName" class="input" placeholder="Например: Внуково"
+                 autocomplete="off">
+          <button class="btn ghost" id="addGroupBtn">Создать группу</button>
+        </div>
+        <div id="groupChips" class="group-chips"></div>
+        <p class="hint">Группируйте парковки по аэропорту, городу или чему удобно.
+          Фильтр групп есть в шапке.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>Добавить организацию по ссылке Яндекс.Карт или по ID</label>
+        <div class="inline">
+          <input id="newOrgUrl" class="input" placeholder="https://yandex.ru/maps/-/XXXX или 1122975097"
+                 autocomplete="off">
+          <select id="newOrgGroup" class="select"></select>
+          <button class="btn primary" id="addOrgBtn">Добавить</button>
+        </div>
+        <label class="switch small-switch">
+          <input type="checkbox" id="newOrgOwn">
+          <span>Это наша компания (не конкурент)</span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+      <div id="orgManageList" class="org-manage"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

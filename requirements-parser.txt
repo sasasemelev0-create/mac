@@ -1,0 +1,6 @@
+# OPTIONAL. Needed only for the real Yandex Maps collector (COLLECTOR=yandex).
+# Kept separate so the base install never fails because of browser deps.
+#
+#   pip install -r requirements-parser.txt
+#   python -m playwright install chromium
+playwright>=1.40

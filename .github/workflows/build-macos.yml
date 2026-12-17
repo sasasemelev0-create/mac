@@ -1,0 +1,53 @@
+name: Build macOS app
+
+# Builds ReviewsAnalyzer.app on a real Mac (GitHub's macOS runner), so the
+# release can be produced without owning one. Run it from the Actions tab
+# ("Run workflow"), or push a tag like v1.9.0. The result is attached to the
+# run as ReviewsAnalyzer-mac-arm64 / ReviewsAnalyzer-mac-x86_64.
+#
+# Note: macOS minutes are billed at 10x on private repositories, and free on
+# public ones. The job is short: build, smoke test, upload.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest   # Apple Silicon (arm64)
+            arch: arm64
+          - runner: macos-13       # Intel (x86_64)
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the app
+        run: bash build_mac.sh
+
+      - name: Smoke test - download Chromium into the app folder
+        run: |
+          APP="dist/ReviewsAnalyzer.app/Contents/MacOS/ReviewsAnalyzer"
+          "$APP" --install-browser
+
+      - name: Smoke test - diagnostics
+        run: |
+          APP="dist/ReviewsAnalyzer.app/Contents/MacOS/ReviewsAnalyzer"
+          "$APP" --diagnose
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReviewsAnalyzer-mac-${{ matrix.arch }}
+          path: dist/ReviewsAnalyzer.app
+          if-no-files-found: error
