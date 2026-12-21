@@ -46,8 +46,15 @@ jobs:
           APP="dist/ReviewsAnalyzer.app/Contents/MacOS/ReviewsAnalyzer"
           "$APP" --diagnose
 
+      # ditto, not upload-artifact's own zipping: the bundle must keep its
+      # symlinks (Python.framework points at its versions through them).
+      # upload-artifact dereferences symlinks into copies, which breaks the
+      # bundle seal and doubles the size.
+      - name: Pack the app
+        run: ditto -c -k --keepParent dist/ReviewsAnalyzer.app "ReviewsAnalyzer-mac-${{ matrix.arch }}.zip"
+
       - uses: actions/upload-artifact@v4
         with:
           name: ReviewsAnalyzer-mac-${{ matrix.arch }}
-          path: dist/ReviewsAnalyzer.app
+          path: ReviewsAnalyzer-mac-${{ matrix.arch }}.zip
           if-no-files-found: error
