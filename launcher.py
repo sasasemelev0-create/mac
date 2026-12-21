@@ -102,6 +102,16 @@ def install_chromium() -> bool:
     print("  [parser] downloading Chromium, about 130 MB, one time")
     print(f"  [parser] destination: {BROWSERS_DIR}")
 
+    # On macOS ROOT is Application Support/ReviewsAnalyzer: on a fresh machine
+    # it does not exist yet, and the downloader would fail to start with it as
+    # its working directory.
+    try:
+        ROOT.mkdir(parents=True, exist_ok=True)
+        BROWSERS_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"  [parser] cannot create {ROOT}: {e}")
+        return False
+
     import subprocess
 
     sink = {}
