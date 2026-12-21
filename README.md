@@ -532,7 +532,8 @@ bash build_mac.sh
 1. загрузите проект в репозиторий GitHub;
 2. вкладка Actions → «Build macOS app» → Run workflow (или пушьте тег вида `v1.9.0`);
 3. по окончании скачайте артефакт `ReviewsAnalyzer-mac-arm64` (Apple Silicon) или
-   `ReviewsAnalyzer-mac-x86_64` (Intel) — внутри `ReviewsAnalyzer.app`.
+   `ReviewsAnalyzer-mac-x86_64` (Intel): GitHub отдаёт его zip-архивом, внутри лежит
+   `ReviewsAnalyzer-mac-arm64.zip`, а в нём — `ReviewsAnalyzer.app`. Распакуйте оба слоя.
 
 Матрица собирает обе архитектуры: `macos-latest` — Apple Silicon, `macos-15-intel` — Intel.
 Минуты macOS-раннеров тарифицируются ×10 в приватных репозиториях и бесплатны в
